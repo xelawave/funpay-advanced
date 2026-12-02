@@ -1,0 +1,391 @@
+.fpa-lot-commission {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.form-offer-editor .fpa-lot-translate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.fpa-lot-translate p {
+  flex: 1 1 30ch;
+  min-width: 0;
+  margin: 0;
+  color: var(--fpa-muted, #626971);
+  overflow-wrap: anywhere;
+}
+
+.fpa-lot-translate p:empty { display: none; }
+
+.fpa-lot-translate p[data-error] {
+  color: var(--fpa-danger-text, #ae2638);
+}
+
+.fpa-lot-buyer-control {
+  position: relative;
+  width: min(100%, var(--fpa-lot-price-width, 300px));
+}
+
+.fpa-lot-buyer-hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.fpa-lot-commission[hidden],
+.fpa-lot-buyer-price[hidden],
+.fpa-lot-price-toolbar[hidden],
+.fpa-lot-selection-actions[hidden],
+.fpa-lot-select-master[hidden],
+.fpa-lot-select-fallback[hidden],
+.tc-item .fpa-lot-price-trigger[hidden],
+.tc-item .fpa-lot-inline-editor[hidden],
+.tc-item .fpa-lot-inline-status[hidden] {
+  display: none !important;
+}
+
+.fpa-lot-price-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.fpa-lot-selection-actions {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fpa-lot-selection-actions .btn {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.fpa-lot-selection-count {
+  margin-inline-end: 4px;
+}
+
+.fpa-lot-price-toolbar > [role="status"] {
+  flex: 1 1 26ch;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fpa-lot-price-toolbar > [role="status"]:empty {
+  display: none;
+}
+
+.fpa-lot-group-picker,
+.fpa-lot-group-choice {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fpa-lot-group-picker[hidden],
+.fpa-lot-group-choice[hidden],
+.fpa-lot-group-manage[hidden],
+.fpa-lot-group-badges[hidden],
+.fpa-lot-group-feedback:empty {
+  display: none !important;
+}
+
+.fpa-lot-group-choice {
+  max-width: 100%;
+}
+
+.fpa-lot-group-choice select {
+  flex: 1 1 15ch;
+  width: auto;
+  min-width: 0;
+  max-width: min(100%, 28ch);
+}
+
+.fpa-lot-group-choice :is(select, button) {
+  min-height: 34px;
+}
+
+.fpa-lot-group-choice button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.fpa-lot-group-picker :is(select, button, a):focus-visible,
+.fpa-lot-editor-groups summary:focus-visible,
+input.fpa-lot-select:focus-visible {
+  outline: 2px solid var(--fpa-link, #3474bd);
+  outline-offset: 2px;
+}
+
+.fpa-lot-group-picker--profile {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--fpa-surface, #f7f8fa);
+  border: 1px solid var(--fpa-border, #e4e4e4);
+  border-radius: var(--fpa-radius, 4px);
+  position: sticky;
+  z-index: 4;
+  top: 0;
+}
+
+.fpa-lot-editor-groups {
+  margin: 0 0 12px;
+}
+
+.fpa-lot-editor-groups summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 32px;
+  color: var(--fpa-link, #3474bd);
+  cursor: pointer;
+}
+
+.fpa-lot-editor-groups summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-inline: 2px 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+.fpa-lot-editor-groups[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.fpa-lot-editor-groups > .fpa-lot-group-picker {
+  margin-top: 6px;
+}
+
+.fpa-lot-group-feedback {
+  min-width: 0;
+  color: var(--fpa-muted, #626971);
+  overflow-wrap: anywhere;
+}
+
+.fpa-lot-group-feedback[data-error] {
+  color: var(--fpa-danger-text, #b52e35);
+}
+
+.fpa-lot-group-badges {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 4px;
+}
+
+.fpa-lot-editor-groups summary > .fpa-lot-group-badges {
+  margin: 0;
+}
+
+.fpa-lot-group-badge {
+  max-width: 100%;
+  padding: 0 6px;
+  border: 1px solid var(--fpa-border, #dce0e4);
+  border-radius: var(--fpa-radius, 4px);
+  background: var(--fpa-surface, #f7f8fa);
+  color: var(--fpa-muted, #626971);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.fpa-lot-group-badge > span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.fpa-lot-price-toolbar .fpa-lot-selection-actions .btn.text-danger {
+  color: var(--fpa-danger-text, #b52e35);
+}
+
+.fpa-lot-price-toolbar .fpa-lot-selection-actions .btn.text-danger:enabled:is(:hover, :focus, :active) {
+  color: var(--fpa-danger-text, #b52e35);
+  background-color: var(--fpa-danger, #fdecee);
+  border-color: color-mix(in srgb, var(--fpa-danger-text, #b52e35) 55%, var(--fpa-danger, #fdecee));
+}
+
+input[type="checkbox"].fpa-lot-select {
+  appearance: auto;
+  display: inline-block !important;
+  position: static;
+  opacity: 1;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--fpa-primary, #4384d0);
+}
+
+.fpa-lot-select-area {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+  cursor: pointer;
+  border-radius: var(--fpa-radius, 4px);
+}
+
+.fpa-lot-select-area:hover:has(:enabled) {
+  background-color: var(--fpa-hover, #edf1f5);
+}
+
+.fpa-lot-select-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 4px;
+  color: var(--fpa-muted, #626971);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.tc :is(.tc-header, .tc-head) > .fpa-lot-select-header,
+.tc-item .fpa-lot-select-cell {
+  position: relative;
+  padding-inline-start: 36px;
+}
+
+.fpa-lot-select-header > .fpa-lot-select-area,
+.tc-item .fpa-lot-select-cell > .fpa-lot-select-area {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+
+.offer-list-title .fpa-lot-select-area {
+  margin-inline-start: 4px;
+}
+
+.tc-item .fpa-lot-price-trigger {
+  cursor: pointer;
+}
+
+.tc-item .fpa-lot-price-trigger:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tc-item .fpa-lot-price-trigger:focus-visible {
+  outline: 2px solid var(--fpa-link, #4384d0);
+  outline-offset: -2px;
+}
+
+.tc-item .fpa-lot-inline-controls {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 8px;
+}
+
+.tc-item .fpa-lot-inline-field {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  border-bottom: 1px solid var(--fpa-control-border, #a6a6a6);
+}
+
+.tc-item .fpa-lot-inline-field:focus-within {
+  border-color: var(--fpa-link, #4384d0);
+}
+
+.tc-item .fpa-lot-inline-field:has(input[aria-invalid="true"]) {
+  border-color: var(--fpa-danger-text, #b52e35);
+}
+
+.tc-item .fpa-lot-inline-field input {
+  width: 6ch;
+  height: 23px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+}
+
+.tc-item .fpa-lot-inline-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tc-item .fpa-lot-inline-actions button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--fpa-muted, #626971);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tc-item .fpa-lot-inline-actions button:first-child {
+  color: var(--fpa-link, #326da9);
+}
+
+.tc-item .fpa-lot-inline-actions button:hover:not(:disabled) {
+  color: var(--fpa-text, #222);
+}
+
+.tc-item .fpa-lot-inline-actions button:focus-visible {
+  outline: 2px solid var(--fpa-link, #4384d0);
+  outline-offset: -2px;
+}
+
+.tc-item .fpa-lot-inline-actions button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+@media (min-width: 1280px) {
+  .tc-item .fpa-lot-inline-actions {
+    position: absolute;
+    inset-inline-start: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.tc-item .fpa-lot-inline-status {
+  display: block;
+  margin-top: 4px;
+  max-width: 155px;
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+@media (max-width: 767px) {
+  .tc-short .tc-item.fpa-lot-price-editing .tc-desc {
+    margin-right: 132px;
+  }
+}

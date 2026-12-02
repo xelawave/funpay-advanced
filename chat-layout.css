@@ -1,0 +1,132 @@
+:root[data-fpa-chat-layout^="bubbles"] .chat-message-list {
+  padding-bottom: 12px;
+}
+
+:root[data-fpa-chat-layout^="bubbles"] .chat-message-list .chat-msg-item[data-fpa-message-side] {
+  --fpa-chat-avatar-size: 32px;
+  display: grid;
+  column-gap: 8px;
+  margin-bottom: 4px;
+  padding: 0;
+}
+
+:root[data-fpa-chat-layout^="bubbles"] .chat-message-list [data-fpa-message-side]:not([data-fpa-message-side="right"]) {
+  grid-template-columns: var(--fpa-chat-avatar-size) minmax(0, 1fr);
+  --fpa-chat-avatar-column: 1;
+  --fpa-chat-bubble-column: 2;
+  --fpa-chat-bubble-align: start;
+}
+
+:root[data-fpa-chat-layout^="bubbles"] .chat-message-list [data-fpa-message-side="right"] {
+  grid-template-columns: minmax(0, 1fr) var(--fpa-chat-avatar-size);
+  --fpa-chat-avatar-column: 2;
+  --fpa-chat-bubble-column: 1;
+  --fpa-chat-bubble-align: end;
+}
+
+:root[data-fpa-chat-layout="bubbles-no-avatars"] .chat-message-list .chat-msg-item[data-fpa-message-side] {
+  grid-template-columns: minmax(0, 1fr);
+  --fpa-chat-bubble-column: 1;
+}
+
+:root[data-fpa-chat-layout^="bubbles"] [data-fpa-message-side] > .chat-message-list-date {
+  grid-row: 1;
+  grid-column: 1 / -1;
+}
+
+:root[data-fpa-chat-layout^="bubbles"] [data-fpa-message-side] > :is(.chat-message, .chat-msg-body) {
+  grid-row: 2;
+  grid-column: var(--fpa-chat-bubble-column);
+  justify-self: var(--fpa-chat-bubble-align);
+  width: fit-content;
+  min-width: 0;
+  max-width: min(92%, 76ch);
+  padding: 7px 10px;
+  background: var(--fpa-raised, #f1f3f6);
+  border: 1px solid var(--fpa-border, #e1e5eb);
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+
+:root[data-fpa-chat-layout^="bubbles"] [data-fpa-message-side] .chat-msg-text :is(img, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+:root[data-fpa-chat-layout^="bubbles"] [data-fpa-message-side="right"] > :is(.chat-message, .chat-msg-body) {
+  background: var(--fpa-selection, #e8f1fb);
+}
+
+:root[data-fpa-chat-layout^="bubbles"] [data-fpa-message-side] .media-user-name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+:root[data-fpa-chat-layout^="bubbles"] [data-fpa-message-side] .chat-msg-date {
+  float: none;
+  width: auto;
+  margin-left: auto;
+  padding: 0;
+  color: var(--fpa-muted, #626971);
+  font-size: .88em;
+}
+
+:root[data-fpa-chat-layout^="bubbles"] [data-fpa-message-side] .chat-msg-author-link {
+  color: var(--fpa-text, #292e35);
+}
+
+:root[data-fpa-chat-layout^="bubbles"] [data-fpa-message-side] .chat-message.blocked .chat-msg-author-link {
+  color: var(--fpa-muted, #666);
+}
+
+:root[data-fpa-chat-layout^="bubbles"] [data-fpa-message-side] .chat-message .media-body {
+  width: auto;
+}
+
+:root[data-fpa-chat-layout="bubbles"] [data-fpa-message-side]:has(> .fpa-chat-avatar) .chat-message .media-left:has(.avatar-photo, img) {
+  display: none;
+}
+
+:root[data-fpa-chat-layout="bubbles-no-avatars"] .chat-message-list [data-fpa-message-side]
+  :is(.chat-message, .chat-msg-body) :is(.media-left:has(.avatar-photo, img), .avatar-photo) {
+  display: none;
+}
+
+.fpa-chat-avatar {
+  display: none;
+}
+
+:root[data-fpa-chat-layout="bubbles"] [data-fpa-message-side] > .fpa-chat-avatar {
+  grid-row: 2;
+  grid-column: var(--fpa-chat-avatar-column);
+  align-self: start;
+  margin-top: 2px;
+  display: block;
+  width: var(--fpa-chat-avatar-size);
+  height: var(--fpa-chat-avatar-size);
+}
+
+:root[data-fpa-chat-layout="bubbles"] [data-fpa-message-side="support"] > .fpa-chat-avatar:not(.avatar-photo) {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #287554;
+  color: #fff;
+  font-size: 15px;
+}
+
+:root[data-fpa-chat-layout="bubbles"] [data-fpa-message-side]:has(> .chat-message.blocked) > .fpa-chat-avatar {
+  opacity: .5;
+}
+
+@media (max-width: 480px) {
+  :root[data-fpa-chat-layout^="bubbles"] .chat-message-list .chat-msg-item[data-fpa-message-side] {
+    --fpa-chat-avatar-size: 27px;
+  }
+
+  :root[data-fpa-chat-layout^="bubbles"] [data-fpa-message-side] > :is(.chat-message, .chat-msg-body) {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,175 @@
+body {
+  margin: 0;
+  color: #222;
+  font: 14px/1.428571429 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+#fpa-settings { min-height: 0; }
+
+#fpa-settings > .fpa-settings-page-heading { margin-bottom: 12px; }
+
+.fpa-ai-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.fpa-ai-server-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--fpa-muted, #626971);
+}
+
+#fpa-settings .fpa-ai-connection-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px 10px;
+  font-weight: 400;
+}
+
+.fpa-ai-connection-details {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings #connection-model {
+  font-weight: 600;
+}
+
+#fpa-settings .fpa-ai-provider-fields {
+  display: block;
+  font-weight: 400;
+}
+
+.fpa-ai-fields {
+  --fpa-ai-field-gap: 20px;
+  --fpa-ai-token-gap: 8px;
+  --fpa-ai-token-button-width: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 12px var(--fpa-ai-field-gap);
+  margin-top: 12px;
+}
+
+.fpa-ai-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--fpa-muted, #626971);
+  font-weight: 600;
+}
+
+.form-control, .btn {
+  min-width: 0;
+  min-height: 38px;
+  max-width: 100%;
+  padding: 8px 12px;
+  color: inherit;
+  background-color: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: var(--fpa-radius);
+  font: inherit;
+}
+
+.form-control { width: 100%; }
+
+.btn {
+  cursor: pointer;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.btn:disabled { opacity: .65; cursor: default; }
+.btn-default { color: #326da9; }
+
+.btn-default:enabled:is(:hover, :focus) {
+  background-color: #f2f2f2;
+  border-color: #d9d9d9;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #3474bd;
+  border-color: #3474bd;
+}
+
+.btn-primary:enabled:is(:hover, :focus) {
+  background-color: #2d6bb3;
+  border-color: #2d6bb3;
+}
+
+.fpa-ai-token-control, .fpa-ai-model-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.fpa-ai-token-control { column-gap: var(--fpa-ai-token-gap); }
+
+#toggle-token {
+  display: grid;
+  place-items: center;
+  width: var(--fpa-ai-token-button-width);
+  padding: 0;
+}
+
+#toggle-token svg { width: 18px; height: 18px; }
+#load-models svg { display: none; }
+#provider-token[type="password"] + #toggle-token .fpa-ai-eye-slash { display: none; }
+.fpa-ai-model-picker select { text-overflow: ellipsis; }
+
+#fpa-settings .fpa-ai-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fpa-ai-actions .btn-primary { margin-inline-start: auto; }
+
+.fpa-ai-status {
+  margin: 0;
+  color: var(--fpa-muted, #626971);
+  overflow-wrap: anywhere;
+}
+
+.fpa-ai-status:not(:empty) { padding: 0 14px 12px; }
+.fpa-ai-status[data-error] { color: var(--fpa-danger-text, #ae2638); }
+
+:is(.form-control, .btn):focus-visible {
+  outline: 2px solid var(--fpa-link, #3474bd);
+  outline-offset: 2px;
+}
+
+@media (min-width: 704px) {
+  .fpa-ai-fields {
+    /* The key column also holds the visibility button and its gap. */
+    grid-template-columns: minmax(0, 1fr) calc((100% - var(--fpa-ai-field-gap) + var(--fpa-ai-token-button-width) + var(--fpa-ai-token-gap)) / 2);
+  }
+  .fpa-ai-model-field { grid-column: 1 / -1; }
+}
+
+@media (max-width: 420px) {
+  #load-models {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  #load-models svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+
+  #load-models span { display: none; }
+}
+
+@media (max-width: 320px) {
+  #fpa-settings .fpa-ai-connection-summary { grid-template-columns: auto minmax(0, 1fr); }
+  #configure-provider { grid-column: 2; justify-self: end; }
+}

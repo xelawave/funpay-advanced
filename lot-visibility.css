@@ -1,0 +1,233 @@
+#fpa-settings [data-lot-visibility] {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#fpa-settings [data-lot-visibility] [hidden] {
+  display: none !important;
+}
+
+#fpa-settings .fpa-lv-toolbar {
+  align-items: flex-end;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+#fpa-settings .fpa-lv-toolbar > label {
+  display: grid;
+  flex: 1 1 24ch;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+}
+
+#fpa-settings .fpa-lv-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+#fpa-settings [data-lot-visibility] .btn {
+  max-width: 100%;
+  min-height: 34px;
+  white-space: normal;
+}
+
+#fpa-settings [data-lot-visibility] .btn-link {
+  padding: 4px 6px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--fpa-link, #3474bd);
+}
+
+#fpa-settings [data-lot-visibility] .btn-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+#fpa-settings [data-lot-visibility] :is(button, input):disabled {
+  cursor: default;
+  opacity: .6;
+}
+
+#fpa-settings [data-lot-visibility] [data-lv-action="delete"] {
+  color: var(--fpa-danger-text, #ae2638);
+}
+
+#fpa-settings .fpa-lv-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#fpa-settings .fpa-lv-list:empty,
+#fpa-settings .fpa-lv-status:empty,
+#fpa-settings .fpa-lv-status-row:not(:has(.fpa-lv-status:not(:empty))) {
+  display: none;
+}
+
+#fpa-settings .fpa-lv-status-row {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings .fpa-lv-list > li + li {
+  border-top: 1px solid var(--fpa-border, #e4e4e4);
+}
+
+#fpa-settings .fpa-lv-group-row,
+#fpa-settings .fpa-lv-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+#fpa-settings [data-lv-group][data-state="hidden"] > .fpa-lv-group-row {
+  background-color: color-mix(in srgb, var(--fpa-surface, #f7f8fa), var(--fpa-danger, #fae0e3) 78%);
+}
+
+#fpa-settings [data-lv-group][data-state="hidden"] [data-lv-state] {
+  color: var(--fpa-danger-text, #ae2638);
+}
+
+#fpa-settings .fpa-lv-toggle {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  padding-inline-start: 18px;
+  border: 0;
+  border-radius: var(--fpa-radius, 4px);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings .fpa-lv-toggle::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 7px;
+  inset-inline-start: 2px;
+  width: 6px;
+  height: 6px;
+  border: solid var(--fpa-muted, #626971);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+#fpa-settings .fpa-lv-toggle[aria-expanded="true"]::before {
+  transform: rotate(45deg);
+}
+
+#fpa-settings .fpa-lv-toggle:hover .fpa-setting-title {
+  color: var(--fpa-link, #3474bd);
+}
+
+#fpa-settings .fpa-lv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+#fpa-settings .fpa-lv-members,
+#fpa-settings form[data-lv-rename] {
+  border-top: 1px solid var(--fpa-border, #e4e4e4);
+  padding-inline-start: 20px;
+}
+
+#fpa-settings .fpa-lv-empty {
+  display: block;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings .fpa-lv-detail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings .fpa-lv-detail a {
+  color: var(--fpa-link, #3474bd);
+}
+
+#fpa-settings .fpa-lv-more {
+  margin: 4px 14px;
+}
+
+#fpa-settings .fpa-lv-report {
+  padding: 10px 14px;
+}
+
+#fpa-settings .fpa-lv-report summary {
+  display: list-item;
+  list-style: disclosure-closed inside;
+  color: var(--fpa-link, #3474bd);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings .fpa-lv-report[open] summary {
+  list-style-type: disclosure-open;
+}
+
+#fpa-settings .fpa-lv-toggle:focus-visible,
+#fpa-settings .fpa-lv-report summary:focus-visible {
+  outline: 2px solid var(--fpa-link, #3474bd);
+  outline-offset: 2px;
+}
+
+#fpa-settings .fpa-lv-report summary .fpa-setting-help {
+  margin-inline-start: 6px;
+  font-size: 13px;
+}
+
+#fpa-settings .fpa-lv-report > button {
+  margin-top: 8px;
+}
+
+#fpa-settings [data-lv-report-list] {
+  max-height: 16rem;
+  overflow: auto;
+}
+
+#fpa-settings .fpa-lv-report-item {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 6px 16px;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings .fpa-lv-report-item[data-lot-result="failedItem"] .fpa-setting-help,
+#fpa-settings .fpa-lv-status[data-error] {
+  color: var(--fpa-danger-text, #ae2638);
+}
+
+@container fpa-settings-page (max-width: 625px) {
+  #fpa-settings .fpa-lv-group-row,
+  #fpa-settings .fpa-lv-report-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #fpa-settings .fpa-lv-group-row > .fpa-lv-actions {
+    padding-inline-start: 18px;
+  }
+}
+
+@container fpa-settings-page (max-width: 395px) {
+  #fpa-settings .fpa-lv-offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #fpa-settings .fpa-lv-offer > .btn {
+    justify-self: start;
+  }
+}

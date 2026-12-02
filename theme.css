@@ -1,0 +1,298 @@
+:root[data-fpa-theme],
+:root[data-fpa-theme] :is(body, .bg-light-color, .content-with-cd-wide) {
+  color: var(--fpa-text);
+  background-color: var(--fpa-page);
+}
+
+:root[data-fpa-theme] :is(.navbar-default, .bg-light-color #header, .bg-light-color .wrapper-footer) {
+  background-color: var(--fpa-page);
+  border-color: var(--fpa-border);
+}
+
+:root[data-fpa-theme] #footer {
+  border-color: var(--fpa-border);
+}
+
+@media (max-width: 991px) {
+  :root[data-fpa-theme] .navbar-default .navbar-collapse {
+    background-color: var(--fpa-surface);
+  }
+}
+
+:root[data-fpa-theme]:not([data-fpa-theme="warm"]) .navbar-brand > img.logo-color {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+:root[data-fpa-theme] :is(a:not([class]), .pseudo-a, .text-primary, .btn-link, .tc .media-user-name .pseudo-a, .tc-finance .tc-item > .tc-go) {
+  color: var(--fpa-link);
+}
+
+:root[data-fpa-theme] :is(a:not([class]), .pseudo-a, .text-primary, .btn-link):is(:hover, :focus) {
+  color: var(--fpa-link-hover);
+}
+
+:root[data-fpa-theme] :is(
+  .text-muted, .text-light, .chat-not-selected-info, .promo-game-list-title, .user-link-desc, .media-user-info,
+  .media-user-reviews, .contact-item-time, .contact-item-message, .chat-message-list-date,
+  .form-group > label, .filter-form__field > label, .tc-header, .review-item-date, .block-info, .param-item h5,
+  table.values > tbody > tr > th, .navbar-default .navbar-nav > li > a,
+  .navbar-default .btn-link, .dropdown-menu > li > a
+) {
+  color: var(--fpa-muted);
+}
+
+:root[data-fpa-theme] :is(
+  .user-link-name, .game-title a, a.tc-item, .tc-desc-text a, .media-user-name a, .breadcrumb > .active,
+  .nav-tabs > li.active > a, .navbar-default .navbar-nav > li > a:is(:hover, :focus),
+  .navbar-default .navbar-nav > :is(.active, .open) > a,
+  .navbar-default .btn-link:is(:hover, :focus), .dropdown-menu > li > a:is(:hover, :focus),
+  .bootstrap-select .dropdown-menu > li > a, .navbar-nav > li > .dropdown-menu > .active > a,
+  table.values > tbody > tr > th.values__label--highlighted
+) {
+  color: var(--fpa-text);
+}
+
+:root[data-fpa-theme] :is(.dropdown-menu, .modal-content, .panel, .list-group-item, .chat, .chat-contacts, .chat-detail, .payment-card, .offer, .well) {
+  background-color: var(--fpa-surface);
+  border-color: var(--fpa-border);
+}
+
+:root[data-fpa-theme]:not([data-fpa-theme="warm"]) :is(.dropdown-menu, .modal-content) {
+  box-shadow: 0 2px 9px rgb(0 0 0 / 50%);
+}
+
+:root[data-fpa-theme] :is(.dropdown-autocomplete, .dropdown-menu .dropdown-menu, .bootstrap-select .dropdown-menu.inner) {
+  box-shadow: none;
+}
+
+:root[data-fpa-theme] :is(
+  .navbar-nav > .open > a, .navbar-nav > li > a, .dropdown-menu > li + li,
+  .dropdown-menu .dropdown-menu > li, .navbar-nav .dropdown-menu > li:first-child,
+  .dropdown-menu.dropdown-autocomplete, .navbar-default .navbar-form,
+  .panel-default > .panel-heading, .panel-footer, .modal-header, .modal-footer, hr
+) {
+  border-color: var(--fpa-border);
+}
+
+:root[data-fpa-theme] .dropdown-menu .divider,
+:root[data-fpa-theme] .chat-message-list-date::before {
+  background-color: var(--fpa-border);
+}
+
+:root[data-fpa-theme] .nav-tabs > li.active > a::before {
+  background-color: var(--fpa-text);
+}
+
+:root[data-fpa-theme] :is(.nav-tabs > li.active > a, .nav-tabs > li.active > a:is(:hover, :focus), .nav-tabs .open > a) {
+  color: var(--fpa-text);
+  background-color: transparent;
+}
+
+:root[data-fpa-theme] :is(
+  .dropdown-menu > li > a:is(:hover, :focus), .navbar-default .navbar-nav .open .dropdown-menu > li > a:is(:hover, :focus),
+  a.list-group-item:is(:hover, :focus), .contact-item:not(.active, .unread):is(:hover, :focus-visible)
+) {
+  color: var(--fpa-text);
+  background-color: var(--fpa-hover);
+}
+
+:root[data-fpa-theme] :is(
+  .dropdown-menu > .active > a, .navbar-nav > li > .dropdown-menu > .active > a:is(:hover, :focus),
+  .navbar-default .navbar-nav .open .dropdown-menu > .active > a,
+  .bootstrap-select .dropdown-menu > .active > a, .tc.table-hover .tc-item.active
+) {
+  color: var(--fpa-text);
+  background-color: var(--fpa-selection);
+}
+
+:root[data-fpa-theme] :is(
+  .panel-default > .panel-heading, .panel-footer, .review-item-answer, .bg-light-style .review-item-answer,
+  .counter-list .counter-item, .form-control:is([readonly], [disabled]), fieldset[disabled] .form-control,
+  .input-group-addon, .btn-dark, .nav-pills > li:not(.active) > a, .bootstrap-select .dropdown-menu .notify
+) {
+  color: var(--fpa-text);
+  background-color: var(--fpa-raised);
+  border-color: var(--fpa-border);
+}
+
+:root[data-fpa-theme] :is(.form-control, .form-control-box),
+:root[data-fpa-theme] .checkbox input[type="checkbox"] + i {
+  color: var(--fpa-text);
+  background-color: var(--fpa-surface);
+  border-color: var(--fpa-control-border);
+}
+
+:root[data-fpa-theme] .form-control:focus-visible {
+  border-color: var(--fpa-link);
+}
+
+:root[data-fpa-theme] .form-control::placeholder {
+  color: var(--fpa-muted);
+}
+
+:root[data-fpa-theme] .navbar-default .navbar-form .form-control {
+  background-color: transparent;
+}
+
+:root[data-fpa-theme]:not([data-fpa-theme="contrast"]) .chat-form-input .form-control {
+  border-color: transparent;
+}
+
+:root[data-fpa-theme] :is(.btn-default, .bg-light-style .btn-default, .btn-gray, .pagination > li > a, .pagination > li > span) {
+  color: var(--fpa-link);
+  background-color: var(--fpa-raised);
+  border-color: var(--fpa-border);
+}
+
+:root[data-fpa-theme] :is(
+  .btn-default, .btn-gray, .btn-dark, .pagination > li:not(.active, .disabled) > a,
+  .nav-pills > li:not(.active) > a
+):is(:hover, :focus, :active, .active),
+:root[data-fpa-theme] .open > :is(.btn-default, .btn-gray, .btn-dark).dropdown-toggle {
+  color: var(--fpa-link-hover);
+  background-color: var(--fpa-hover);
+  border-color: var(--fpa-control-border);
+}
+
+:root[data-fpa-theme] .btn-primary {
+  color: var(--fpa-primary-text);
+  background-color: var(--fpa-primary);
+  border-color: var(--fpa-primary);
+}
+
+:root[data-fpa-theme] .btn-primary:is(:hover, :focus, :active, .active),
+:root[data-fpa-theme] .open > .btn-primary.dropdown-toggle {
+  color: var(--fpa-primary-text);
+  background-color: var(--fpa-primary-hover);
+  border-color: var(--fpa-primary-hover);
+}
+
+:root[data-fpa-theme] .pagination > .active > :is(a, span) {
+  color: var(--fpa-primary-text);
+  background-color: var(--fpa-primary);
+  border-color: var(--fpa-primary);
+}
+
+:root[data-fpa-theme="contrast"] :is(a[href], button, .form-control, .form-control-box):focus-visible {
+  outline: 2px solid var(--fpa-link);
+  outline-offset: 2px;
+}
+
+:root[data-fpa-theme] :is(
+  .tc:not(.tc-selling):not(.tc-finance) .tc-item > div, .tc-header > div, .tc-finance .tc-item,
+  .tc-finance .tc-item > div, .tc-short .tc-item, .offer-tc-container, .nav-tabs,
+  .table > :is(thead, tbody, tfoot) > tr > :is(th, td), .table > tbody + tbody,
+  .chat-header, .chat-header.bg-light-style, .chat-message-container, .chat-form,
+  .chat-full-header, .contact-item
+) {
+  border-color: var(--fpa-border);
+}
+
+:root[data-fpa-theme] :is(.contact-item.active, .contact-item.active:is(:hover, :focus)) {
+  color: var(--fpa-text);
+  background-color: var(--fpa-selection);
+}
+
+:root[data-fpa-theme] .contact-item.unread:not(.active) {
+  color: var(--fpa-text);
+  background-color: var(--fpa-warning);
+}
+
+:root[data-fpa-theme] .contact-item.unread:not(.active):is(:hover, :focus) {
+  background-color: color-mix(in srgb, var(--fpa-warning), var(--fpa-text) 7%);
+}
+
+:root[data-fpa-theme] .contact-item:is(.active, .unread) > div {
+  color: var(--fpa-text);
+}
+
+:root[data-fpa-theme] .contact-item:is(.active, .unread) > :is(.contact-item-time, .contact-item-message) {
+  color: var(--fpa-muted);
+}
+
+:root[data-fpa-theme] .chat-not-selected-info i {
+  color: var(--fpa-control-border);
+}
+
+:root[data-fpa-theme] .navbar-nav .badge:not(.badge-success, .badge-warning, .badge-danger, .badge-primary) {
+  color: var(--fpa-text);
+  background-color: var(--fpa-raised);
+}
+
+:root[data-fpa-theme] .text-success { color: var(--fpa-success-text); }
+:root[data-fpa-theme] .text-warning { color: var(--fpa-warning-text); }
+:root[data-fpa-theme] .text-danger { color: var(--fpa-danger-text); }
+
+:root[data-fpa-theme] .order-secrets-box {
+  --fpa-muted: var(--fpa-success-text);
+  color: var(--fpa-text);
+  background-color: var(--fpa-success);
+}
+
+:root[data-fpa-theme] .order-secrets-box :is(h5, .h5) {
+  color: var(--fpa-success-text);
+}
+
+:root[data-fpa-theme] .media-user.style-circle .avatar-photo::after {
+  border-color: var(--fpa-page);
+}
+
+:root[data-fpa-theme] .online .media-user-status {
+  color: var(--fpa-success-text);
+}
+
+:root[data-fpa-theme] .media-user.style-circle.online .avatar-photo::after {
+  background-color: var(--fpa-success-text);
+}
+
+:root[data-fpa-theme] :is(.tc.table-hover .tc-item:hover, .tc.table-hover .tc-item.active:hover, .table-hover > tbody > tr:hover, .table-striped > tbody > tr:nth-of-type(odd)) {
+  background-color: var(--fpa-hover);
+}
+
+:root[data-fpa-theme] :is(.chat-message-list-date .inside, .table .table) {
+  background-color: var(--fpa-surface);
+}
+
+:root[data-fpa-theme] :is(.close, .close:hover, .close:focus) {
+  color: var(--fpa-text);
+  text-shadow: none;
+}
+
+:root[data-fpa-theme] :is(.bg-success, .alert-success, .tc.table-hover .tc-item.success, .table > tbody > tr.success > *) {
+  --fpa-state: var(--fpa-success);
+}
+
+:root[data-fpa-theme] :is(.bg-warning, .alert-warning, .tc.table-hover .tc-item:is(.warning, .transaction-status-waiting), .table > tbody > tr.warning > *) {
+  --fpa-state: var(--fpa-warning);
+}
+
+:root[data-fpa-theme] :is(.bg-danger, .alert-danger, .tc.table-hover .tc-item.danger, .table > tbody > tr.danger > *, .account-blocked-comment) {
+  --fpa-state: var(--fpa-danger);
+}
+
+:root[data-fpa-theme] :is(.bg-info, .alert-info, .tc.table-hover .tc-item.info, .table > tbody > tr.info > *, .banner-cookie-consent) {
+  --fpa-state: var(--fpa-selection);
+}
+
+:root[data-fpa-theme] :is(
+  .bg-success, .bg-warning, .bg-danger, .bg-info, .banner-cookie-consent, .account-blocked-comment,
+  .alert-success, .alert-warning, .alert-danger, .alert-info,
+  .tc.table-hover .tc-item:is(.success, .warning, .danger, .info, .transaction-status-waiting),
+  .table > tbody > tr:is(.success, .warning, .danger, .info) > *
+) {
+  color: var(--fpa-text);
+  background-color: var(--fpa-state);
+  border-color: var(--fpa-state);
+}
+
+:root[data-fpa-theme] :is(.tc.table-hover .tc-item:is(.success, .warning, .danger, .info, .transaction-status-waiting):hover, .table-hover > tbody > tr:is(.success, .warning, .danger, .info):hover > *) {
+  background-color: color-mix(in srgb, var(--fpa-state), var(--fpa-text) 8%);
+}
+
+:root[data-fpa-theme] :is(.custom-scroll, .chat-message-list, .chat-empty, .chat-form-input .form-control)::-webkit-scrollbar {
+  background-color: var(--fpa-surface);
+}
+
+:root[data-fpa-theme] :is(.custom-scroll, .chat-message-list, .chat-empty, .chat-form-input .form-control)::-webkit-scrollbar-thumb {
+  background-color: var(--fpa-control-border);
+}

@@ -1,0 +1,161 @@
+#fpa-sales-stats {
+  --fpa-metric-row-gap: 18px;
+  --fpa-metric-row-height: 53px;
+  margin: 20px 0 14px;
+  padding-bottom: 15px;
+  scroll-margin-top: 12px;
+}
+
+#fpa-sales-stats[hidden] {
+  display: none !important;
+}
+
+#fpa-sales-stats .fpa-sales-header,
+#fpa-sales-stats .fpa-sales-controls,
+#fpa-sales-stats .fpa-sales-feedback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#fpa-sales-stats .fpa-sales-header {
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 19px;
+}
+
+#fpa-sales-stats h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(22px, 2.3vw, 28px);
+  line-height: 1.3;
+}
+
+#fpa-sales-stats .fpa-sales-controls {
+  gap: 8px;
+}
+
+#fpa-sales-stats .fpa-sales-period {
+  width: auto;
+  min-width: 114px;
+}
+
+#fpa-sales-stats .fpa-sales-period:focus-visible,
+#fpa-sales-stats button:focus-visible {
+  outline: 2px solid var(--fpa-link, #3474bd);
+  outline-offset: 1px;
+}
+
+#fpa-sales-stats dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--fpa-metric-row-height), auto);
+  gap: var(--fpa-metric-row-gap) clamp(14px, 4vw, 50px);
+  margin: 0;
+  text-align: left;
+}
+
+#fpa-sales-stats dl > div {
+  min-width: 0;
+}
+
+#fpa-sales-stats .fpa-sales-summary {
+  padding-top: 4px;
+}
+
+#fpa-sales-stats .fpa-sales-details {
+  margin-top: var(--fpa-metric-row-gap);
+}
+
+#fpa-sales-stats dt,
+#fpa-sales-stats .fpa-sales-feedback {
+  color: var(--fpa-muted, #555);
+  font-weight: 400;
+}
+
+#fpa-sales-stats dt {
+  font-size: 10px;
+  line-height: 1.25;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+
+#fpa-sales-stats dd {
+  margin: 15px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#fpa-sales-stats .fpa-sales-primary dd,
+#fpa-sales-stats .fpa-sales-details > div:nth-child(-n+3) dd {
+  font-family: "Graphik Bold", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(18px, 1.72vw, 22px);
+  font-weight: 700;
+}
+
+#fpa-sales-stats .fpa-sales-details > div:nth-last-child(-n+2) dd {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+#fpa-sales-stats .fpa-sales-details > div:nth-last-child(2) dd {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#fpa-sales-stats .fpa-sales-feedback {
+  gap: 8px 12px;
+  min-height: 42px;
+}
+
+#fpa-sales-stats .fpa-sales-note {
+  margin: 9px 0 0;
+  color: var(--fpa-muted, #555);
+}
+
+#fpa-sales-stats .fpa-sales-summary:not([hidden]) + .fpa-sales-feedback {
+  margin-top: 8px;
+}
+
+#fpa-sales-stats [hidden] {
+  display: none;
+}
+
+@media (min-width: 621px) {
+  #fpa-sales-stats dl > div:nth-child(3n+2) {
+    text-align: center;
+  }
+
+  #fpa-sales-stats dl > div:nth-child(3n),
+  #fpa-sales-stats .fpa-sales-details > div:last-child {
+    text-align: right;
+  }
+
+  #fpa-sales-stats .fpa-sales-details > div:last-child {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 620px) {
+  #fpa-sales-stats {
+    --fpa-metric-row-gap: 14px;
+    --fpa-metric-row-height: 0px;
+  }
+
+  #fpa-sales-stats dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
+  #fpa-sales-stats dd {
+    margin-top: 7px;
+  }
+
+  #fpa-sales-stats .fpa-sales-primary > div:last-child {
+    grid-column: 1 / -1;
+  }
+}

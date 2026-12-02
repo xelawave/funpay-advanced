@@ -1,0 +1,218 @@
+#fpa-settings [data-order-confirmation] [hidden] {
+  display: none !important;
+}
+
+#fpa-settings .fpa-ticket-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 12px 20px;
+}
+
+#fpa-settings .fpa-ticket-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 6px;
+}
+
+#fpa-settings #fpa-ticket-limit {
+  width: min(100%, 120px);
+}
+
+#fpa-settings .fpa-ticket-fields label {
+  margin: 0;
+  font-weight: 500;
+}
+
+#fpa-settings .fpa-ticket-actions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+#fpa-settings .fpa-ticket-actions button {
+  margin-inline-start: auto;
+}
+
+#fpa-settings .fpa-ticket-progress:has(.fpa-ticket-status:empty) {
+  display: none;
+}
+
+#fpa-settings .fpa-ticket-progress {
+  padding-top: 0;
+}
+
+#fpa-settings .fpa-ticket-status {
+  margin: 0;
+  color: var(--fpa-muted, #626971);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings .fpa-ticket-status[data-error] {
+  color: var(--fpa-danger-text, #ae2638);
+}
+
+#fpa-settings [data-ticket-results] {
+  overflow-anchor: none;
+}
+
+#fpa-settings .fpa-ticket-lists {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+#fpa-settings .fpa-ticket-jump {
+  justify-self: start;
+  white-space: normal;
+}
+
+#fpa-settings #fpa-ticket-second {
+  scroll-margin-top: 12px;
+}
+
+#fpa-settings .fpa-ticket-orders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#fpa-settings .fpa-ticket-order a {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings .fpa-ticket-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+#fpa-settings .fpa-ticket-order-content {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings .fpa-ticket-order-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  overflow-wrap: anywhere;
+}
+
+#fpa-settings .fpa-ticket-order-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+#fpa-settings .fpa-ticket-order-details .fpa-setting-help {
+  font-size: 13px;
+}
+
+#fpa-settings .fpa-ticket-order-actions {
+  display: grid;
+  align-content: start;
+  align-self: stretch;
+  gap: 4px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--fpa-border, #e4e4e4);
+}
+
+#fpa-settings .fpa-ticket-order-actions .btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  color: var(--fpa-link, #3474bd);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+#fpa-settings .fpa-ticket-order-actions .btn:is(:hover, :focus-visible) {
+  background: var(--fpa-hover, #edf1f5);
+}
+
+#fpa-settings .fpa-ticket-order-actions .fpa-ticket-remove {
+  color: var(--fpa-muted, #626971);
+}
+
+#fpa-settings .fpa-ticket-order-actions .fpa-ticket-remove:is(:hover, :focus-visible) {
+  color: var(--fpa-danger-text, #ae2638);
+}
+
+#fpa-settings .fpa-ticket-order-actions svg {
+  width: 16px;
+  height: 16px;
+}
+
+#fpa-settings .fpa-ticket-note {
+  font-size: 13px;
+}
+
+#fpa-settings .fpa-ticket-note[data-review] {
+  color: var(--fpa-danger-text, #ae2638);
+}
+
+#fpa-settings .fpa-ticket-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+#fpa-settings .fpa-ticket-footer > .fpa-setting-help {
+  flex: 1 1 26ch;
+  max-inline-size: 65ch;
+}
+
+#fpa-settings .fpa-ticket-footer > .fpa-ticket-status {
+  flex-basis: 100%;
+}
+
+#fpa-settings .fpa-ticket-footer .fpa-ticket-status:empty {
+  display: none;
+}
+
+#fpa-settings .fpa-ticket-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#fpa-settings .fpa-ticket-buttons button {
+  white-space: normal;
+}
+
+@container fpa-settings-page (min-width: 560px) {
+  #fpa-settings .fpa-ticket-fields {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  #fpa-settings .fpa-ticket-jump {
+    display: none;
+  }
+
+  #fpa-settings .fpa-ticket-lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  #fpa-settings .fpa-ticket-lists > section {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+}

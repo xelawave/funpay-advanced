@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI connection</title>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="advanced.css">
+  <link rel="stylesheet" href="ai-settings.css">
+  <script src="appearance-themes.js" defer></script>
+  <script src="ai-connection.js" defer></script>
+  <script src="ai-settings.js" defer></script>
+</head>
+<body>
+  <form id="fpa-settings" autocomplete="off">
+    <h1 id="ai-page-heading" class="fpa-settings-page-heading" data-label="heading" hidden></h1>
+    <fieldset class="fpa-settings-cards" aria-labelledby="ai-page-heading" disabled>
+      <section aria-labelledby="connection-heading">
+        <h2 id="connection-heading" class="fpa-settings-group-title" data-label="connection"></h2>
+        <div class="fpa-settings-card">
+          <div class="fpa-card-item fpa-settings-row fpa-ai-connection-summary">
+            <svg class="fpa-ai-server-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <rect x="3" y="3" width="18" height="7" rx="2"/>
+              <rect x="3" y="14" width="18" height="7" rx="2"/>
+              <path d="M7 6.5h.01M7 17.5h.01"/>
+            </svg>
+            <div class="fpa-ai-connection-details">
+              <span id="connection-model" class="fpa-setting-title"></span>
+              <span id="connection-provider" class="fpa-setting-help"></span>
+            </div>
+            <button type="button" id="configure-provider" class="btn btn-default" aria-controls="provider-settings" aria-expanded="false" data-label="configure"></button>
+          </div>
+          <section id="provider-settings" class="fpa-card-item" aria-labelledby="provider-heading" hidden>
+            <div class="fpa-card-item fpa-settings-row fpa-ai-provider-fields">
+              <div class="fpa-ai-card-header">
+                <h3 id="provider-heading" class="fpa-setting-title" data-label="provider"></h3>
+                <span class="fpa-setting-help">OpenAI Compatible</span>
+              </div>
+              <div class="fpa-ai-fields">
+                <div class="fpa-ai-field">
+                  <label for="provider-url" data-label="address"></label>
+                  <input id="provider-url" class="form-control" type="url" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="fpa-ai-field">
+                  <label for="provider-token" data-label="token"></label>
+                  <div class="fpa-ai-token-control">
+                    <input id="provider-token" class="form-control" type="password" autocomplete="new-password" spellcheck="false">
+                    <button type="button" id="toggle-token" class="btn btn-default" aria-controls="provider-token">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path class="fpa-ai-eye-slash" d="M4 4l16 16"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="fpa-ai-field fpa-ai-model-field">
+                  <label for="provider-model" data-label="model"></label>
+                  <div class="fpa-ai-model-picker">
+                    <select id="provider-model" class="form-control"></select>
+                    <button type="button" id="load-models" class="btn btn-default">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10a8 8 0 0 0-14-3L4 10m0 0V5m0 5h5m-5 4a8 8 0 0 0 14 3l2-3m0 0v5m0-5h-5"/>
+                      </svg>
+                      <span data-label="loadModels"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fpa-card-item fpa-settings-row fpa-ai-actions">
+              <button type="button" id="check-api" class="btn btn-default" data-label="checkApi"></button>
+              <button type="submit" class="btn btn-primary" data-label="save"></button>
+            </div>
+          </section>
+          <p id="provider-status" class="fpa-ai-status" role="status"></p>
+        </div>
+      </section>
+    </fieldset>
+  </form>
+</body>
+</html>

@@ -1,0 +1,106 @@
+:root[data-fpa-theme] {
+  --bs-body-bg: var(--fpa-page);
+  --bs-body-bg-rgb: var(--fpa-page-rgb);
+  --bs-body-color: var(--fpa-text);
+  --bs-body-color-rgb: var(--fpa-text-rgb);
+  --bs-emphasis-color: var(--fpa-text);
+  --bs-emphasis-color-rgb: var(--fpa-text-rgb);
+  --bs-secondary-color: var(--fpa-muted);
+  --bs-secondary-bg: var(--fpa-surface);
+  --bs-secondary-bg-rgb: var(--fpa-surface-rgb);
+  --bs-tertiary-bg: var(--fpa-raised);
+  --bs-tertiary-bg-rgb: var(--fpa-raised-rgb);
+  --bs-border-color: var(--fpa-border);
+  --bs-border-color-translucent: rgb(var(--fpa-text-rgb) / 15%);
+  --bs-link-color: var(--fpa-link);
+  --bs-link-color-rgb: var(--fpa-link-rgb);
+  --bs-link-hover-color: var(--fpa-link-hover);
+  --bs-link-hover-color-rgb: var(--fpa-link-hover-rgb);
+  --bs-primary-text-emphasis: var(--fpa-link-hover);
+  --bs-primary-bg-subtle: var(--fpa-selection);
+  --bs-primary-border-subtle: var(--fpa-control-border);
+  --bs-light-bg-subtle: var(--fpa-surface);
+  --bs-danger-text-emphasis: var(--fpa-danger-text);
+  --bs-danger-bg-subtle: var(--fpa-danger);
+  --bs-danger-border-subtle: color-mix(in srgb, var(--fpa-danger), var(--fpa-danger-text) 22%);
+}
+
+:root[data-fpa-theme] .navbar.navbar-dark {
+  --bs-navbar-brand-color: var(--fpa-text);
+  --bs-navbar-brand-hover-color: var(--fpa-text);
+  --bs-navbar-color: var(--fpa-muted);
+  --bs-navbar-hover-color: var(--fpa-text);
+  --bs-navbar-active-color: var(--fpa-text);
+  background-color: color-mix(in srgb, var(--fpa-selection), var(--fpa-primary) 18%);
+}
+
+:root[data-fpa-theme] :is(.btn-primary, .navbar .btn-light) {
+  --bs-btn-color: var(--fpa-primary-text);
+  --bs-btn-bg: var(--fpa-primary);
+  --bs-btn-border-color: var(--fpa-primary);
+  --bs-btn-hover-color: var(--fpa-primary-text);
+  --bs-btn-hover-bg: var(--fpa-primary-hover);
+  --bs-btn-hover-border-color: var(--fpa-primary-hover);
+  --bs-btn-active-color: var(--fpa-primary-text);
+  --bs-btn-active-bg: var(--fpa-primary-hover);
+  --bs-btn-active-border-color: var(--fpa-primary-hover);
+  --bs-btn-focus-shadow-rgb: var(--fpa-link-rgb);
+  --bs-btn-disabled-color: var(--fpa-muted);
+  --bs-btn-disabled-bg: var(--fpa-raised);
+  --bs-btn-disabled-border-color: var(--fpa-border);
+}
+
+:root[data-fpa-theme] :is(.form-control, .form-select):not(:disabled, [readonly]) {
+  background-color: var(--fpa-surface);
+}
+
+:root[data-fpa-theme] :is(.form-control, .form-select, .form-check-input):focus {
+  box-shadow: 0 0 0 2px rgb(var(--fpa-link-rgb), 0.23);
+}
+
+:root[data-fpa-theme] :is(.form-control, .form-select):not(.is-invalid, .is-valid):focus {
+  border-color: var(--fpa-link);
+}
+
+:root[data-fpa-theme="contrast"] {
+  --bs-border-color-translucent: var(--fpa-border);
+}
+
+:root[data-fpa-theme="contrast"] :is(a[href], button, .form-control, .form-select, .form-check-input):focus-visible {
+  outline: 2px solid var(--fpa-link);
+  outline-offset: 2px;
+}
+
+.fpa-support-draft {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  color: var(--fpa-text, #222);
+  background: var(--fpa-surface, #f7f8fa);
+  border: 1px solid var(--fpa-border, #e4e4e4);
+  border-radius: var(--fpa-radius);
+  overflow-wrap: anywhere;
+}
+
+.fpa-support-draft label {
+  font-weight: 600;
+}
+
+.fpa-support-draft p {
+  margin: 0;
+}
+
+.fpa-support-draft label + p {
+  max-inline-size: 65ch;
+}
+
+.fpa-support-draft textarea {
+  width: 100%;
+  padding: 8px 10px;
+  color: inherit;
+  background-color: var(--fpa-raised, #fff);
+  border: 1px solid var(--fpa-control-border, #c8ccd2);
+  border-radius: var(--fpa-radius);
+  resize: vertical;
+}
