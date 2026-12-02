@@ -13,6 +13,7 @@
   const advancedHash = '#funpay-advanced';
   const improvementsHash = '#funpay-advanced-improvements';
   const aiHash = '#funpay-advanced-ai';
+  const updatesHash = '#funpay-advanced-updates';
   const ticketsHash = '#funpay-advanced-tickets';
   const privacyHash = '#funpay-advanced-privacy';
   const lotVisibilityHash = '#funpay-advanced-lot-visibility';
@@ -22,7 +23,7 @@
   const sections = new Map([
     [advancedHash, 'appearance'], [improvementsHash, 'improvements'],
     ['#funpay-advanced-statistics', 'improvements'], ['#funpay-advanced-lots', 'improvements'],
-    [aiHash, 'ai'], [ticketsHash, 'tickets'], [privacyHash, 'privacy'], [lotVisibilityHash, 'lotVisibility']
+    [aiHash, 'ai'], [updatesHash, 'updates'], [ticketsHash, 'tickets'], [privacyHash, 'privacy'], [lotVisibilityHash, 'lotVisibility']
   ]);
   const settingsPath = /^\/(?:[a-z]{2}\/)?account\/settings\/?$/;
   const autoRaiseSetting = 'fpaAutoRaise';
@@ -36,7 +37,7 @@
     ru: {
       tools: 'Инструменты', settings: 'Настройки', section: 'Раздел Advanced', nativeSettings: 'Настройки FunPay',
       tickets: 'Тикеты', lotVisibility: 'Скрытие лотов',
-      appearance: 'Оформление', theme: 'Тема сайта',
+      appearance: 'Оформление', theme: 'Тема сайта', updates: 'Обновления',
       light: 'Светлая', warm: 'Тёплая светлая', dark: 'Тёмная', navy: 'Тёмно-синяя', oled: 'OLED', contrast: 'Контрастная',
       chatLayout: 'Оформление чата', classic: 'Стандартный', bubbles: 'Мессенджер',
       'bubbles-no-avatars': 'Мессенджер без аватаров',
@@ -74,7 +75,7 @@
     en: {
       tools: 'Tools', settings: 'Settings', section: 'Advanced section', nativeSettings: 'FunPay settings',
       tickets: 'Tickets', lotVisibility: 'Offer visibility',
-      appearance: 'Appearance', theme: 'Site theme',
+      appearance: 'Appearance', theme: 'Site theme', updates: 'Updates',
       light: 'Light', warm: 'Warm light', dark: 'Dark', navy: 'Navy', oled: 'OLED', contrast: 'High contrast',
       chatLayout: 'Chat appearance', classic: 'Standard', bubbles: 'Messenger style',
       'bubbles-no-avatars': 'Messenger without avatars',
@@ -112,7 +113,7 @@
     uk: {
       tools: 'Інструменти', settings: 'Налаштування', section: 'Розділ Advanced', nativeSettings: 'Налаштування FunPay',
       tickets: 'Тікети', lotVisibility: 'Приховування лотів',
-      appearance: 'Оформлення', theme: 'Тема сайту',
+      appearance: 'Оформлення', theme: 'Тема сайту', updates: 'Оновлення',
       light: 'Світла', warm: 'Тепла світла', dark: 'Темна', navy: 'Темно-синя', oled: 'OLED', contrast: 'Контрастна',
       chatLayout: 'Оформлення чату', classic: 'Стандартний', bubbles: 'Месенджер',
       'bubbles-no-avatars': 'Месенджер без аватарів',
@@ -505,6 +506,12 @@
                   </svg>
                   <span></span>
                 </a>
+                <a href="${updatesHash}" data-section="updates">
+                  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10a8 8 0 0 0-13-4L4 9m0-5v5h5m-5 5a8 8 0 0 0 13 4l3-3m0 5v-5h-5"/>
+                  </svg>
+                  <span></span>
+                </a>
               </div>
             </div>
           </nav>
@@ -618,6 +625,10 @@
             <h2 class="fpa-settings-page-heading" id="fpa-ai-title">${labels.ai}</h2>
             <div class="fpa-settings-cards" data-ai-frame></div>
           </section>
+          <section class="fpa-settings-page" data-settings-section="updates" aria-labelledby="fpa-updates-title" hidden>
+            <h2 class="fpa-settings-page-heading" id="fpa-updates-title">${labels.updates}</h2>
+            <div class="fpa-settings-cards fpa-settings-cards--split" data-update-settings></div>
+          </section>
         </div>
       </div>
     `;
@@ -710,6 +721,9 @@
       for (const panel of settings.page.querySelectorAll('[data-settings-section]')) {
         panel.hidden = panel.dataset.settingsSection !== section;
         if (!panel.hidden && section === 'ai') mountAiSettings(panel.querySelector('[data-ai-frame]'), settings.labels, settings.language);
+        if (!panel.hidden && section === 'updates') {
+          globalThis.fpaUpdateSettings.mount(panel.querySelector('[data-update-settings]'), settings.language);
+        }
         if (!panel.hidden && section === 'lotVisibility') {
           globalThis.fpaLotVisibility.mount(panel.querySelector('[data-lot-visibility]'), settings.language);
         }

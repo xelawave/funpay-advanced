@@ -2,6 +2,7 @@
 
 importScripts('sales-cache.js', 'raise-scheduler.js', 'ai-connection.js', 'ai-provider.js', 'ticket-draft.js');
 importScripts('lot-groups-store.js');
+importScripts('release-info.js', 'updates-worker.js');
 
 async function openDraftTabs(origin, path, node, ids, windowId) {
   let opened = 0;

@@ -410,6 +410,51 @@
   color: var(--fpa-danger-text, #ae2638);
 }
 
+#fpa-settings .fpa-updates-facts:first-child {
+  border-top: 0;
+}
+
+#fpa-settings .fpa-updates-controls {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+#fpa-settings .fpa-updates-controls :is(label, p) {
+  margin: 0;
+}
+
+#fpa-settings .fpa-updates-controls p {
+  font-weight: 400;
+}
+
+#fpa-settings .fpa-updates-controls .btn {
+  max-width: 100%;
+  white-space: normal;
+}
+
+#fpa-settings .fpa-updates-download {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+#fpa-settings .fpa-updates-download select {
+  flex: 0 1 16ch;
+  width: auto;
+  min-width: min(100%, 13ch);
+}
+
+#fpa-settings .fpa-updates-controls :is([hidden], .fpa-updates-feedback:empty) {
+  display: none !important;
+}
+
+#fpa-settings .fpa-updates-feedback[data-error] {
+  color: var(--fpa-danger-text, #ae2638);
+}
+
 #fpa-settings .fpa-error {
   margin: 10px 0 0;
   color: var(--fpa-danger-text, #ae2638);

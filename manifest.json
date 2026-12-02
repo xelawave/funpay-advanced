@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FunPay Advanced",
-  "version": "0.13.28",
+  "version": "0.13.29",
   "description": "Темы, оформление сообщений, статистика продаж и инструменты для лотов FunPay.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -31,7 +31,7 @@
     {
       "matches": ["https://funpay.com/*", "https://www.funpay.com/*"],
       "css": ["palette.css", "theme.css", "advanced.css", "chat-layout.css", "ticket-confirmation.css", "privacy.css", "lot-visibility.css"],
-      "js": ["appearance-themes.js", "ai-connection.js", "order-dates.js", "ticket-orders.js", "ticket-confirmation.js", "privacy.js", "lot-offers.js", "lot-group-controls.js", "lot-visibility.js", "content.js", "chat-layout.js"],
+      "js": ["appearance-themes.js", "ai-connection.js", "order-dates.js", "ticket-orders.js", "ticket-confirmation.js", "privacy.js", "lot-offers.js", "lot-group-controls.js", "lot-visibility.js", "release-info.js", "updates-settings.js", "content.js", "chat-layout.js"],
       "run_at": "document_start"
     },
     {
