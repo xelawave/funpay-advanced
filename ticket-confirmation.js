@@ -1,22 +1,25 @@
 (() => {
   'use strict';
 
-  const { accountId, salesReader, conversation, maxLimit } = globalThis.fpaTicketOrders;
+  const { accountId, createRequester, salesReader, conversation, maxLimit } = globalThis.fpaTicketOrders;
   const translations = {
     ru: {
       heading: 'Отправка заказов на подтверждение', mode: 'Способ обработки', normal: 'Обычный', neural: 'Нейротикеты',
       normalHelp: 'Оплаченные заказы старше 24 часов попадут в первый список.',
       neuralHelp: 'Текст переписки после оплаты передаётся выбранному ИИ-провайдеру. Если покупатель не отвечал, заказ попадёт в первый список.',
-      limit: 'Заказов в партии', prepare: 'Подготовить партию', rebuild: 'Пересобрать партию', refresh: 'Проверить новые заказы', cancel: 'Отменить',
-      queueHelp: 'Отправьте заявку и отметьте партию. Прогресс сохраняется.',
-      progress: 'Партия {batch} · Отмечено отправленными: {sent}', done: 'Очередь пройдена · Отмечено отправленными: {sent}',
-      next: 'Отметить отправленной и продолжить',
-      loading: 'Загружаем оплаченные заказы…', checking: 'Проверяем диалоги', stopped: 'Подготовка отменена.',
+      limit: 'Заказов в заявке', prepare: 'Подготовить заявку', resume: 'Продолжить проверку', cancel: 'Остановить',
+      queueHelp: 'Можно подготовить до 500 заказов. Проверенные заказы сохраняются.',
+      progress: (ready, sent) => `В заявке: ${ready} · Отмечено отправленными: ${sent}`,
+      markSent: 'Отметить отправленной',
+      loading: 'Загружаем оплаченные заказы', checking: 'Проверяем диалоги', stopped: 'Проверка остановлена. Прогресс сохранён.',
+      waiting: time => `FunPay ограничил запросы. Повторная проверка в ${time}.`,
+      rateAfter: time => `FunPay ещё ограничивает запросы. Прогресс сохранён. Продолжить можно с ${time}.`,
+      busyTab: 'Проверка уже идёт в другой вкладке.',
       first: 'Список 1. Без выявленной проблемы', second: 'Список 2. Есть проблема',
       jumpProblems: 'К заказам с проблемами',
       review: 'Проверьте перед отправкой.', note: 'ИИ',
       moveFirst: 'Перенести в список 1', moveSecond: 'Перенести в список 2',
-      remove: 'Удалить из заявки', empty: 'Нет заказов', noOrders: 'Нет оплаченных заказов старше 24 часов для новой партии.',
+      remove: 'Удалить из заявки', empty: 'Нет заказов', noOrders: 'Нет оплаченных заказов старше 24 часов для новой заявки.',
       open: 'Открыть заявку в поддержке', verify: 'Подтвердите только те заказы из первого списка, которые вы выполнили.',
       opened: 'Отправьте заявку во вкладке поддержки, затем вернитесь сюда.', openError: 'Не удалось открыть заявку. Повторите попытку.',
       draftChanged: 'Списки изменились. Откройте обновлённый черновик.',
@@ -31,16 +34,19 @@
       heading: 'Send orders for confirmation', mode: 'Method', normal: 'Standard', neural: 'AI tickets',
       normalHelp: 'Paid orders older than 24 hours go into the first list.',
       neuralHelp: 'Post-payment messages are sent to the selected AI provider. Orders with no buyer response go into the first list.',
-      limit: 'Orders per batch', prepare: 'Prepare batch', rebuild: 'Rebuild batch', refresh: 'Check for new orders', cancel: 'Cancel',
-      queueHelp: 'Submit the ticket, then mark the batch as sent. Your progress is saved.',
-      progress: 'Batch {batch} · Marked as sent: {sent}', done: 'Queue complete · Marked as sent: {sent}',
-      next: 'Mark as sent and continue',
-      loading: 'Loading paid orders…', checking: 'Checking conversations', stopped: 'Preparation cancelled.',
+      limit: 'Orders per ticket', prepare: 'Prepare ticket', resume: 'Resume checking', cancel: 'Stop',
+      queueHelp: 'Prepare up to 500 orders. Checked orders are saved.',
+      progress: (ready, sent) => `In the ticket: ${ready} · Marked as sent: ${sent}`,
+      markSent: 'Mark as sent',
+      loading: 'Loading paid orders', checking: 'Checking conversations', stopped: 'Checking stopped. Your progress is saved.',
+      waiting: time => `FunPay is limiting requests. Checking again at ${time}.`,
+      rateAfter: time => `FunPay is still limiting requests. Progress saved. Resume after ${time}.`,
+      busyTab: 'A check is already running in another tab.',
       first: 'List 1. No known issue', second: 'List 2. There is an issue',
       jumpProblems: 'Go to orders with issues',
       review: 'Review before submitting.', note: 'AI',
       moveFirst: 'Move to list 1', moveSecond: 'Move to list 2',
-      remove: 'Remove from ticket', empty: 'No orders', noOrders: 'No paid orders older than 24 hours for a new batch.',
+      remove: 'Remove from ticket', empty: 'No orders', noOrders: 'No paid orders older than 24 hours for a new ticket.',
       open: 'Open support ticket draft', verify: 'Only request confirmation for completed orders in the first list.',
       opened: 'Submit the ticket in the support tab, then return here.', openError: 'Could not open the ticket. Try again.',
       draftChanged: 'The lists changed. Open the updated draft.',
@@ -55,16 +61,19 @@
       heading: 'Надсилання замовлень на підтвердження', mode: 'Спосіб обробки', normal: 'Звичайний', neural: 'Нейротікети',
       normalHelp: 'Оплачені замовлення віком понад 24 години потраплять до першого списку.',
       neuralHelp: 'Текст листування після оплати передається вибраному ШІ-провайдеру. Якщо покупець не відповідав, замовлення потрапить до першого списку.',
-      limit: 'Замовлень у партії', prepare: 'Підготувати партію', rebuild: 'Зібрати партію заново', refresh: 'Перевірити нові замовлення', cancel: 'Скасувати',
-      queueHelp: 'Надішліть заявку та позначте партію. Прогрес зберігається.',
-      progress: 'Партія {batch} · Позначено надісланими: {sent}', done: 'Чергу завершено · Позначено надісланими: {sent}',
-      next: 'Позначити надісланою та продовжити',
-      loading: 'Завантажуємо оплачені замовлення…', checking: 'Перевіряємо діалоги', stopped: 'Підготовку скасовано.',
+      limit: 'Замовлень у заявці', prepare: 'Підготувати заявку', resume: 'Продовжити перевірку', cancel: 'Зупинити',
+      queueHelp: 'Можна підготувати до 500 замовлень. Перевірені замовлення зберігаються.',
+      progress: (ready, sent) => `У заявці: ${ready} · Позначено надісланими: ${sent}`,
+      markSent: 'Позначити надісланою',
+      loading: 'Завантажуємо оплачені замовлення', checking: 'Перевіряємо діалоги', stopped: 'Перевірку зупинено. Прогрес збережено.',
+      waiting: time => `FunPay обмежив запити. Повторна перевірка о ${time}.`,
+      rateAfter: time => `FunPay ще обмежує запити. Прогрес збережено. Можна продовжити після ${time}.`,
+      busyTab: 'Перевірка вже триває в іншій вкладці.',
       first: 'Список 1. Без виявленої проблеми', second: 'Список 2. Є проблема',
       jumpProblems: 'До замовлень із проблемами',
       review: 'Перевірте перед надсиланням.', note: 'ШІ',
       moveFirst: 'Перенести до списку 1', moveSecond: 'Перенести до списку 2',
-      remove: 'Видалити із заявки', empty: 'Немає замовлень', noOrders: 'Немає оплачених замовлень віком понад 24 години для нової партії.',
+      remove: 'Видалити із заявки', empty: 'Немає замовлень', noOrders: 'Немає оплачених замовлень віком понад 24 години для нової заявки.',
       open: 'Відкрити заявку в підтримці', verify: 'Попросіть підтвердити лише виконані замовлення з першого списку.',
       opened: 'Надішліть заявку у вкладці підтримки, а потім поверніться сюди.', openError: 'Не вдалося відкрити заявку. Спробуйте ще раз.',
       draftChanged: 'Списки змінилися. Відкрийте оновлену чернетку.',
@@ -79,7 +88,9 @@
 
   function mount(panel, language, aiHash) {
     if (panel.firstElementChild) return;
-    const labels = Object.hasOwn(translations, language) ? translations[language] : translations.en;
+    const locale = Object.hasOwn(translations, language) ? language : 'en';
+    const labels = translations[locale];
+    const formatDeadline = new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'medium' });
     panel.innerHTML = `
       <section aria-labelledby="fpa-ticket-heading">
         <h3 class="fpa-settings-group-title" id="fpa-ticket-heading">${labels.heading}</h3>
@@ -113,6 +124,14 @@
         </form>
       </section>
       <div class="fpa-settings-cards" data-ticket-results hidden>
+        <div class="fpa-ticket-preview-actions">
+          <p class="fpa-setting-help">${labels.verify}</p>
+          <div class="fpa-ticket-buttons">
+            <button class="btn btn-primary" type="button" data-ticket-open disabled>${labels.open}</button>
+            <button class="btn btn-primary" type="button" data-ticket-mark-sent hidden>${labels.markSent}</button>
+          </div>
+          <p class="fpa-ticket-status" role="status"></p>
+        </div>
         <button class="btn btn-default fpa-ticket-jump" type="button" data-ticket-jump hidden>${labels.jumpProblems}</button>
         <div class="fpa-ticket-lists">
           <section aria-labelledby="fpa-ticket-first">
@@ -123,14 +142,6 @@
             <h3 class="fpa-settings-group-title" id="fpa-ticket-second" tabindex="-1">${labels.second}</h3>
             <ul class="fpa-settings-card fpa-ticket-orders" data-ticket-second></ul>
           </section>
-        </div>
-        <div class="fpa-ticket-footer">
-          <p class="fpa-setting-help">${labels.verify}</p>
-          <p class="fpa-ticket-status" role="status"></p>
-          <div class="fpa-ticket-buttons">
-            <button class="btn btn-primary" type="button" data-ticket-open disabled>${labels.open}</button>
-            <button class="btn btn-primary" type="button" data-ticket-next hidden>${labels.next}</button>
-          </div>
         </div>
       </div>
     `;
@@ -150,10 +161,9 @@
     const second = preview.querySelector('[data-ticket-second]');
     const jump = preview.querySelector('[data-ticket-jump]');
     const open = preview.querySelector('[data-ticket-open]');
-    const next = preview.querySelector('[data-ticket-next]');
+    const markSent = preview.querySelector('[data-ticket-mark-sent]');
     const draftStatus = preview.querySelector('[role="status"]');
     const account = accountId(document);
-    const readSales = salesReader(account);
     let queue;
     let controller;
     let busy = false;
@@ -190,8 +200,8 @@
       open.disabled = busy;
       open.classList.toggle('btn-default', Boolean(queue?.draftOpened));
       open.classList.toggle('btn-primary', !queue?.draftOpened);
-      next.disabled = busy;
-      next.hidden = !queue?.draftOpened;
+      markSent.disabled = busy;
+      markSent.hidden = !queue?.draftOpened;
       cancel.hidden = !controller;
       updateModeHelp();
     }
@@ -202,7 +212,7 @@
       if (result?.conflict) {
         if (result.queue) {
           queue = result.queue;
-          renderBatch();
+          renderTicket();
           feedback(draftStatus, queue.draftOpened ? labels.opened : '');
         } else {
           await loadQueue();
@@ -217,7 +227,7 @@
       queue = await requestQueue('read') ?? {
         revision: 0, cursor: '', pending: [], batch: [], sent: [], skipped: [], completed: 0, draftOpened: false
       };
-      renderBatch();
+      renderTicket();
       feedback(draftStatus, queue.draftOpened ? labels.opened : '');
     }
 
@@ -235,7 +245,8 @@
       } catch (error) {
         const stopped = controller?.signal.aborted;
         const target = errorStatus === draftStatus && preview.hidden ? status : errorStatus;
-        feedback(target, stopped ? labels.stopped : (labels[error.message] ?? labels[errorLabel]), !stopped);
+        const message = error.retryAt ? labels.rateAfter(formatDeadline.format(error.retryAt)) : labels[error.message] ?? labels[errorLabel];
+        feedback(target, stopped ? labels.stopped : message, !stopped);
       } finally {
         busy = false;
         controller = undefined;
@@ -269,7 +280,7 @@
         await saveQueue({ batch, skipped, draftOpened: false });
 
         const scroll = { top: window.scrollY, left: window.scrollX, behavior: 'instant' };
-        renderBatch();
+        renderTicket();
         if (event.detail === 0) {
           const target = focusId && preview.querySelector('[data-ticket-order="' + focusId + '"] ' + focusSelector);
           (target || (batch.length ? heading : progress)).focus({ preventScroll: true });
@@ -359,11 +370,9 @@
       return items.length;
     }
 
-    function renderBatch() {
-      const exhausted = !queue.batch.length && queue.cursor === null && !queue.pending.length;
-      progress.textContent = (exhausted ? labels.done : labels.progress)
-        .replace('{batch}', queue.completed + 1).replace('{sent}', queue.sent.length);
-      prepare.textContent = queue.batch.length ? labels.rebuild : exhausted ? labels.refresh : labels.prepare;
+    function renderTicket() {
+      progress.textContent = labels.progress(queue.batch.length, queue.sent.length);
+      prepare.textContent = queue.preparing ? labels.resume : labels.prepare;
       preview.hidden = !queue.batch.length;
       if (!preview.hidden) {
         const firstCount = fill(first, 'first');
@@ -374,10 +383,10 @@
       updateControls();
     }
 
-    async function classify(order, signal) {
+    async function classify(order, request, signal) {
       let messages;
       try {
-        messages = await conversation(order, signal);
+        messages = await conversation(order, request);
       } catch (error) {
         signal.throwIfAborted();
         if (['session', 'rate'].includes(error.message)) throw error;
@@ -401,51 +410,76 @@
       return result.result === 'problem' ? { group: 'second', note: result.note } : { group: 'first' };
     }
 
-    async function prepareBatch({ refresh = false } = {}) {
-      const count = limit.valueAsNumber;
-      const neural = mode.value === 'neural';
+    async function prepareTicket(count, selectedMode) {
+      const neural = selectedMode === 'neural';
       if (neural) {
         renderConnection(await globalThis.fpaAiConnection.readFeatureStatus());
         if (!configured) throw new Error('model');
       }
-      const candidates = [...queue.batch, ...queue.pending];
-      const skipped = refresh ? [] : queue.skipped;
-      const seen = new Set([...queue.sent, ...skipped, ...candidates.map(order => order.id)]);
-      const visited = new Set();
-      let cursor = refresh ? '' : queue.cursor;
-
       controller = new AbortController();
       const { signal } = controller;
       updateControls();
-      feedback(status, labels.loading);
-      chrome.storage.local.set({ fpaTicketLimit: count, fpaTicketMode: mode.value }).catch(() => {});
-
-      while (candidates.length < count && cursor !== null) {
-        if (visited.has(cursor)) throw new Error('read');
-        visited.add(cursor);
-        const page = await readSales(cursor, signal);
-        for (const order of page.orders) {
-          if (seen.has(order.id)) continue;
-          seen.add(order.id);
-          candidates.push(order);
-        }
-        cursor = page.next;
-      }
-      const batch = [];
-      const orders = candidates.slice(0, count);
-      for (const order of orders) {
-        if (neural) {
-          feedback(status, labels.checking + ' · ' + (batch.length + 1) + '/' + orders.length);
+      chrome.storage.local.set({ fpaTicketLimit: count, fpaTicketMode: selectedMode }).catch(() => {});
+      const sameMode = !queue.mode || queue.mode === selectedMode;
+      const prepared = sameMode ? queue.batch.slice(0, count) : [];
+      let pending = [...queue.batch.slice(prepared.length), ...queue.pending];
+      if (!sameMode) pending = pending.map(({ group, note, reason, ...order }) => order);
+      const cursor = !queue.preparing && queue.cursor === null && !pending.length ? '' : queue.cursor;
+      await saveQueue({ batch: prepared, pending, cursor, mode: selectedMode, preparing: true });
+      // Use the existing stored list key so drafts from earlier versions remain readable.
+      const seen = new Set([...queue.sent, ...queue.skipped, ...prepared.map(order => order.id), ...pending.map(order => order.id)]);
+      const visited = new Set();
+      let checkingDialog = false;
+      function showProgress() {
+        const text = `${checkingDialog ? labels.checking : labels.loading} · ${queue.batch.length}/${count}`;
+        if (status.textContent !== text) {
+          feedback(status, text);
           status.dataset.fpaPrivate = 'counts';
         }
-        const classification = neural ? await classify(order, signal) : { group: 'first' };
-        signal.throwIfAborted();
-        batch.push({ ...order, reason: null, note: '', ...classification });
       }
-      signal.throwIfAborted();
-      await saveQueue({ cursor, pending: candidates.slice(count), batch, skipped, draftOpened: false });
-      renderBatch();
-      feedback(status, batch.length ? '' : labels.noOrders);
+      const request = await createRequester(account, signal, retryAt => {
+        renderTicket();
+        feedback(status, labels.waiting(formatDeadline.format(retryAt)));
+      }, showProgress);
+      const readSales = salesReader(account, request);
+      try {
+        while (queue.batch.length < count) {
+          signal.throwIfAborted();
+          if (!queue.pending.length) {
+            const cursor = queue.cursor;
+            if (cursor === null) break;
+            if (visited.has(cursor)) throw new Error('read');
+            visited.add(cursor);
+            checkingDialog = false;
+            const page = await readSales(cursor);
+            signal.throwIfAborted();
+            const candidates = page.orders.filter(order => {
+              if (seen.has(order.id)) return false;
+              seen.add(order.id);
+              return true;
+            });
+            await saveQueue({ cursor: page.next, pending: candidates });
+            continue;
+          }
+
+          const size = neural ? 1 : count - queue.batch.length;
+          const selected = queue.pending.slice(0, size);
+          checkingDialog = neural;
+          showProgress();
+          const orders = [];
+          for (const order of selected) {
+            const result = order.group ? order : neural ? await classify(order, request, signal) : { group: 'first' };
+            orders.push({ ...order, reason: null, note: '', ...result });
+          }
+          signal.throwIfAborted();
+          await saveQueue({ batch: [...queue.batch, ...orders], pending: queue.pending.slice(size) });
+        }
+        signal.throwIfAborted();
+        await saveQueue({ preparing: false });
+        feedback(status, queue.batch.length ? '' : labels.noOrders);
+      } finally {
+        renderTicket();
+      }
     }
 
     updateModeHelp();
@@ -462,9 +496,15 @@
     form.addEventListener('submit', event => {
       event.preventDefault();
       if (!event.isTrusted || busy || queue?.draftOpened || !form.reportValidity()) return;
+      const count = limit.valueAsNumber;
+      const selectedMode = mode.value;
       run(async () => {
-        if (!queue) await loadQueue();
-        await prepareBatch({ refresh: queue.cursor === null && !queue.pending.length && !queue.batch.length });
+        if (!account) throw new Error('session');
+        await navigator.locks.request(`fpa-ticket-check:${account}`, { ifAvailable: true }, async lock => {
+          if (!lock) throw new Error('busyTab');
+          await loadQueue();
+          if (!queue.draftOpened) await prepareTicket(count, selectedMode);
+        });
       });
     });
 
@@ -477,15 +517,14 @@
       }, draftStatus, 'openError');
     });
 
-    next.addEventListener('click', event => {
-      if (!event.isTrusted || busy || !queue?.draftOpened || !form.reportValidity()) return;
+    markSent.addEventListener('click', event => {
+      if (!event.isTrusted || busy || !queue?.draftOpened) return;
       run(async () => {
         await saveQueue({
-          sent: [...queue.sent, ...queue.batch.map(order => order.id)],
-          completed: queue.completed + 1, batch: [], draftOpened: false
+          sent: [...new Set([...queue.sent, ...queue.batch.map(order => order.id)])],
+          batch: [], pending: [], skipped: [], cursor: '', draftOpened: false, preparing: false
         });
-        renderBatch();
-        await prepareBatch();
+        renderTicket();
       });
     });
     return renderConnection;

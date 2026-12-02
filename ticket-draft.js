@@ -5,6 +5,7 @@
   const mainOrigins = ['https://funpay.com', 'https://www.funpay.com'];
   const settingsPath = /^\/(?:[a-z]{2}\/)?account\/settings\/?$/;
   const idPattern = /^[A-Z\d]{8}$/;
+  const maxOrders = 500;
   const ttl = 30 * 60_000;
   const draftKey = tabId => 'fpaTicketDraft:' + tabId;
   let queueWrite = Promise.resolve();
@@ -13,11 +14,13 @@
     const validOrderId = id => typeof id === 'string' && idPattern.test(id);
     return queue && (queue.cursor === null || typeof queue.cursor === 'string')
       && Array.isArray(queue.pending) && queue.pending.every(order => validOrderId(order?.id))
-      && Array.isArray(queue.batch) && queue.batch.length <= 50
+      && Array.isArray(queue.batch) && queue.batch.length <= maxOrders
       && queue.batch.every(order => validOrderId(order?.id) && ['first', 'second'].includes(order.group))
       && Array.isArray(queue.sent) && queue.sent.every(validOrderId)
       && Array.isArray(queue.skipped) && queue.skipped.every(validOrderId)
       && Number.isSafeInteger(queue.completed) && queue.completed >= 0
+      && (queue.mode === undefined || ['normal', 'neural'].includes(queue.mode))
+      && (queue.preparing === undefined || typeof queue.preparing === 'boolean')
       && typeof queue.draftOpened === 'boolean';
   }
 
@@ -44,7 +47,7 @@
   }
 
   async function openDraft(queue, queueKey, name, sender) {
-    if (!Array.isArray(queue?.batch) || queue.batch.length > 50
+    if (!Array.isArray(queue?.batch) || queue.batch.length > maxOrders
       || queue.batch.some(order => !['first', 'second'].includes(order?.group))) return { ok: false };
     const first = queue.batch.filter(order => order.group === 'first').map(order => order.id);
     const second = queue.batch.filter(order => order.group === 'second').map(order => order.id);

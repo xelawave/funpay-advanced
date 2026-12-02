@@ -8,9 +8,10 @@
   const paymentMessage = /оплати[лв]|оплач[еє]|поступила оплата|сплати[лв]|сплач[еє]|\bpaid\b|payment (?:received|confirmed)/i;
   const historyPath = '/chat/history';
   const maxHistoryPages = 12;
-  const maxLimit = 50;
+  const maxLimit = 500;
   const maxMessages = 120;
   const maxMessageLength = 400;
+  const defaultRetryDelay = 5_000;
   const moscowOffset = 3 * 3_600_000;
   const clean = node => node?.textContent.replace(/\s+/g, ' ').trim() ?? '';
   const userId = value => /^[1-9]\d*$/.test(String(value ?? '')) ? String(value) : null;
@@ -75,15 +76,62 @@
     return null;
   }
 
-  async function fetchPage(url, { body, signal, path, account, fragment = false }) {
-    const response = await fetch(url, {
+  function wait(delay, signal) {
+    signal.throwIfAborted();
+    return new Promise((resolve, reject) => {
+      const cancel = () => {
+        clearTimeout(timer);
+        reject(signal.reason);
+      };
+      const timer = setTimeout(() => {
+        signal.removeEventListener('abort', cancel);
+        resolve();
+      }, delay);
+      signal.addEventListener('abort', cancel, { once: true });
+    });
+  }
+
+  function retryDeadline(response) {
+    const now = Date.now();
+    const value = response.headers.get('Retry-After')?.trim() ?? '';
+    const deadline = /^\d+$/.test(value) ? now + Number(value) * 1000 : Date.parse(value);
+    if (Number.isFinite(new Date(deadline).getTime())) return Math.max(now + 1000, deadline);
+    return now + defaultRetryDelay;
+  }
+
+  async function createRequester(account, signal, onPause, onRequest) {
+    const key = `fpaTicketRetryAt:${account}`;
+    const saved = await chrome.storage.local.get(key).catch(() => ({}));
+    let retryAt = Number.isFinite(saved[key]) ? saved[key] : 0;
+    let nextAt = 0;
+    return async (url, options) => {
+      for (let attempt = 0; ; attempt += 1) {
+        if (retryAt > Date.now()) {
+          onPause(retryAt);
+          while (retryAt > Date.now()) await wait(Math.min(retryAt - Date.now(), 2_147_483_647), signal);
+        }
+        if (nextAt > Date.now()) await wait(nextAt - Date.now(), signal);
+        signal.throwIfAborted();
+        onRequest();
+        const response = await fetch(url, {
+          ...options, signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)])
+        });
+        nextAt = Date.now() + 650;
+        if (response.status !== 429) return response;
+        retryAt = retryDeadline(response);
+        await chrome.storage.local.set({ [key]: retryAt }).catch(() => {});
+        if (attempt >= 2) throw Object.assign(new Error('rate'), { retryAt });
+      }
+    };
+  }
+
+  async function fetchPage(request, url, { body, path, account, fragment = false }) {
+    const response = await request(url, {
       method: body ? 'POST' : 'GET', body, credentials: 'same-origin',
       headers: body ? { 'X-Requested-With': 'XMLHttpRequest' } : undefined,
-      redirect: body ? 'error' : 'follow', cache: 'no-store',
-      signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)])
+      redirect: body ? 'error' : 'follow', cache: 'no-store'
     });
     const final = new URL(response.url);
-    if (response.status === 429) throw new Error('rate');
     if ([401, 403].includes(response.status) || /\/account\/login\/?$/.test(final.pathname)) throw new Error('session');
     if (!response.ok || final.origin !== location.origin || !path(final.pathname)) throw new Error('read');
     const html = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -91,21 +139,21 @@
     return html;
   }
 
-  function salesReader(account) {
+  function salesReader(account, request) {
     const prefix = location.pathname.match(/^\/[a-z]{2}(?=\/account\/)/)?.[0] ?? '';
     const url = new URL(prefix + '/orders/trade?state=paid', location.origin);
     const nextField = doc => [...doc.querySelectorAll('input[name="continue"]')].at(-1);
     let fields;
 
-    async function read(cursor, signal) {
+    async function read(cursor) {
       let body;
       if (cursor) {
-        if (!fields) await read('', signal);
+        if (!fields) await read('');
         body = new URLSearchParams(fields);
         body.set('continue', cursor);
       }
 
-      const doc = await fetchPage(url, { body, signal, path: p => salesPath.test(p), account, fragment: Boolean(body) });
+      const doc = await fetchPage(request, url, { body, path: p => salesPath.test(p), account, fragment: Boolean(body) });
       const table = doc.querySelector('.orders-table, .dyn-table-body, .dyn-table');
       if (!body && !table && !doc.querySelector('.orders-filter')) throw new Error('read');
       const rows = (table ?? doc).querySelectorAll('a.tc-item[href]');
@@ -205,16 +253,14 @@
     return participants?.includes(account) ? participants.find(person => person !== account) ?? null : null;
   }
 
-  async function olderMessages(node, cursor, account, buyer, today, signal) {
+  async function olderMessages(node, cursor, account, buyer, today, request) {
     const url = new URL(historyPath, location.origin);
     url.searchParams.set('node', node);
     url.searchParams.set('last_message', String(cursor));
-    const response = await fetch(url, {
+    const response = await request(url, {
       credentials: 'same-origin', redirect: 'error', cache: 'no-store',
-      headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)])
+      headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
     });
-    if (response.status === 429) throw new Error('rate');
     if ([401, 403].includes(response.status)) throw new Error('session');
     if (!response.ok) throw new Error('dialog');
     const { chat } = await response.json();
@@ -276,10 +322,10 @@
     return messages;
   }
 
-  async function conversation(order, signal) {
+  async function conversation(order, request) {
     const account = accountId(document);
     if (!account) throw new Error('session');
-    const doc = await fetchPage(new URL(order.path, location.origin), { signal, account, path: p => orderPath.exec(p)?.[1].toUpperCase() === order.id });
+    const doc = await fetchPage(request, new URL(order.path, location.origin), { account, path: p => orderPath.exec(p)?.[1].toUpperCase() === order.id });
     const list = doc.querySelector('#content .chat-message-list, .chat .chat-message-list');
     if (!list) throw new Error('dialog');
     const chat = list.closest('.chat, .chat-full');
@@ -300,7 +346,7 @@
     let cursor = firstId ?? Number.MAX_SAFE_INTEGER;
 
     for (let count = 0; start < 0 && node && cursor && count < maxHistoryPages; count++) {
-      const result = await olderMessages(node, cursor, account, buyer, today, signal);
+      const result = await olderMessages(node, cursor, account, buyer, today, request);
       buyer = result.buyer;
       if (!result.page.length) {
         if (result.empty && !entries.length) return [];
@@ -314,5 +360,5 @@
     return extractMessages(entries, start, order, buyer, buyerName, account, sellerName);
   }
 
-  globalThis.fpaTicketOrders = { accountId, salesReader, conversation, maxLimit };
+  globalThis.fpaTicketOrders = { accountId, createRequester, salesReader, conversation, maxLimit };
 })();

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FunPay Advanced",
-  "version": "0.13.29",
+  "version": "0.13.33",
   "description": "Темы, оформление сообщений, статистика продаж и инструменты для лотов FunPay.",
   "icons": {
     "16": "icons/icon-16.png",

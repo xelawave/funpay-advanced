@@ -164,7 +164,7 @@
   color: var(--fpa-danger-text, #ae2638);
 }
 
-#fpa-settings .fpa-ticket-footer {
+#fpa-settings .fpa-ticket-preview-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -172,16 +172,16 @@
   gap: 8px 16px;
 }
 
-#fpa-settings .fpa-ticket-footer > .fpa-setting-help {
+#fpa-settings .fpa-ticket-preview-actions > .fpa-setting-help {
   flex: 1 1 26ch;
   max-inline-size: 65ch;
 }
 
-#fpa-settings .fpa-ticket-footer > .fpa-ticket-status {
+#fpa-settings .fpa-ticket-preview-actions > .fpa-ticket-status {
   flex-basis: 100%;
 }
 
-#fpa-settings .fpa-ticket-footer .fpa-ticket-status:empty {
+#fpa-settings .fpa-ticket-preview-actions .fpa-ticket-status:empty {
   display: none;
 }
 

@@ -42,10 +42,9 @@
 
     if (!currentName && draft.username) setValue(name, draft.username);
     if (!number.value.trim()) {
-      setValue(number, orderNumber);
-      if (number.validity.patternMismatch || (number.maxLength >= 0 && orderNumber.length > number.maxLength)) {
-        setValue(number, firstId);
-      }
+      const fits = number.maxLength < 0 || orderNumber.length <= number.maxLength;
+      setValue(number, fits ? orderNumber : firstId);
+      if (number.validity.patternMismatch) setValue(number, firstId);
     }
 
     const paragraphs = draft.comment.split('\n\n').map(section => {
